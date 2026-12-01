@@ -15,9 +15,10 @@ import {
   Platform,
   Keyboard,
 } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useNavigation, useRoute, RouteProp } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../../navigation/RootNavigator';
+import { MainTabParamList } from '../../navigation/MainTabNavigator';
 import { Ionicons } from '@expo/vector-icons';
 import { Picker } from '@react-native-picker/picker';
 import SelectInput from '../../components/SelectInput';
@@ -30,9 +31,19 @@ import { getAllProvinces, getCitiesByProvince, getAreasByCity, normalizeLocation
 // Removed - using VenueWithData from services
 
 type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
+type VenuesRouteProp = RouteProp<MainTabParamList, 'Venues'>;
+
+const SPORT_FILTER_VALUES = ['cricket', 'football', 'futsal', 'badminton', 'pickleball', 'padel'];
+
+function resolveSportFilter(sport?: string): string {
+  if (!sport || sport === 'all') return 'all';
+  const normalized = sport.toLowerCase();
+  return SPORT_FILTER_VALUES.includes(normalized) ? normalized : 'all';
+}
 
 export default function VenuesScreen() {
   const navigation = useNavigation<NavigationProp>();
+  const route = useRoute<VenuesRouteProp>();
   const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
@@ -41,7 +52,9 @@ export default function VenuesScreen() {
   const [hasMore, setHasMore] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedSport, setSelectedSport] = useState<string>('all');
+  const [selectedSport, setSelectedSport] = useState<string>(() =>
+    resolveSportFilter(route.params?.sport)
+  );
   const [showFilters, setShowFilters] = useState(false);
   const [error, setError] = useState<string | null>(null);
   
@@ -54,7 +67,9 @@ export default function VenuesScreen() {
   const [maxPrice, setMaxPrice] = useState('');
   
   // Temp filter states (for modal)
-  const [tempSport, setTempSport] = useState<string>('all');
+  const [tempSport, setTempSport] = useState<string>(() =>
+    resolveSportFilter(route.params?.sport)
+  );
   const [tempProvince, setTempProvince] = useState('');
   const [tempCity, setTempCity] = useState('');
   const [tempArea, setTempArea] = useState('');
@@ -106,6 +121,16 @@ export default function VenuesScreen() {
     { label: 'Pickleball', value: 'pickleball', icon: '🎾' },
     { label: 'Padel', value: 'padel', icon: '🎾' },
   ];
+
+  useFocusEffect(
+    React.useCallback(() => {
+      if (!route.params || !('sport' in route.params)) return;
+
+      const sportFilter = resolveSportFilter(route.params.sport);
+      setSelectedSport(sportFilter);
+      setTempSport(sportFilter);
+    }, [route.params?.sport])
+  );
 
   // Debounce search query
   useEffect(() => {

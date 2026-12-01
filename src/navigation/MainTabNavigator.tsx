@@ -10,7 +10,7 @@ import MoreScreen from '../screens/more/MoreScreen';
 
 export type MainTabParamList = {
   Home: undefined;
-  Venues: undefined;
+  Venues: { sport?: string } | undefined;
   Offers: undefined;
   More: undefined;
 };

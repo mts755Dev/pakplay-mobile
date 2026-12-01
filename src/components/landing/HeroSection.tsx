@@ -220,7 +220,7 @@ export default function HeroSection({ stats: initialStats }: HeroSectionProps) {
             style={[styles.ctaButton, styles.ctaButtonOutline]}
             onPress={() => navigation.navigate('SignUp')}
           >
-            <Text style={styles.ctaButtonTextOutline}>List Your Venue</Text>
+            <Text style={styles.ctaButtonTextOutline}>Create Account</Text>
           </TouchableOpacity>
         </View>
 

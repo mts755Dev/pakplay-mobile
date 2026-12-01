@@ -29,7 +29,6 @@ export default function SignUpScreen() {
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [role, setRole] = useState<'player' | 'venue_owner'>('player');
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState({ fullName: '', phone: '', email: '', password: '' });
@@ -85,14 +84,13 @@ export default function SignUpScreen() {
 
     setLoading(true);
     try {
-      const { error } = await signUp(email, password, fullName, phone, role);
+      const { error } = await signUp(email, password, fullName, phone, 'player');
       
       if (error) {
         showToast.error(error.message || 'Failed to create account. Please try again.', 'Sign Up Failed');
         setLoading(false);
       } else {
-        const roleMessage = role === 'venue_owner' ? 'You can now list your venues!' : 'Start booking your favorite sports venues!';
-        showToast.success(`Account created successfully! ${roleMessage}`, 'Welcome to PakPlay');
+        showToast.success('Account created successfully! Start booking your favorite sports venues!', 'Welcome to PakPlay');
         setLoading(false);
       }
     } catch (error: any) {
@@ -150,54 +148,8 @@ export default function SignUpScreen() {
         {/* Title */}
           <Text style={styles.title}>Create Account</Text>
           <Text style={styles.subtitle}>
-            {role === 'player' ? 'Start booking your favorite sports venues' : 'Join PakPlay to manage your sports venues'}
+            Start booking your favorite sports venues
           </Text>
-
-          {/* Role Selection */}
-          <View style={styles.roleContainer}>
-            <Text style={styles.roleLabel}>I am a:</Text>
-            <View style={styles.roleToggle}>
-              <TouchableOpacity
-                style={[styles.roleOption, role === 'player' && styles.roleOptionActive]}
-                onPress={() => setRole('player')}
-                activeOpacity={0.8}
-              >
-                <View style={[styles.roleIconContainer, role === 'player' && styles.roleIconActive]}>
-                  <Ionicons 
-                    name="person" 
-                    size={20} 
-                    color={role === 'player' ? '#FFFFFF' : COLORS.primary} 
-                  />
-                </View>
-                <View style={styles.roleTextContainer}>
-                  <Text style={[styles.roleOptionText, role === 'player' && styles.roleOptionTextActive]}>
-                    Player
-                  </Text>
-                  <Text style={styles.roleOptionSubtext}>Book venues</Text>
-                </View>
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                style={[styles.roleOption, role === 'venue_owner' && styles.roleOptionActive]}
-                onPress={() => setRole('venue_owner')}
-                activeOpacity={0.8}
-              >
-                <View style={[styles.roleIconContainer, role === 'venue_owner' && styles.roleIconActive]}>
-                  <Ionicons 
-                    name="business" 
-                    size={20} 
-                    color={role === 'venue_owner' ? '#FFFFFF' : COLORS.primary} 
-                  />
-                </View>
-                <View style={styles.roleTextContainer}>
-                  <Text style={[styles.roleOptionText, role === 'venue_owner' && styles.roleOptionTextActive]}>
-                    Venue Owner
-                  </Text>
-                  <Text style={styles.roleOptionSubtext}>List venues</Text>
-                </View>
-              </TouchableOpacity>
-            </View>
-          </View>
 
           {/* Full Name Field */}
           <View style={styles.fieldContainer}>
@@ -492,62 +444,6 @@ const styles = StyleSheet.create({
     color: COLORS.textMuted,
     marginBottom: 24,
     lineHeight: 22,
-  },
-  roleContainer: {
-    marginBottom: 24,
-  },
-  roleLabel: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: COLORS.text,
-    marginBottom: 12,
-  },
-  roleToggle: {
-    flexDirection: 'row',
-    gap: 12,
-  },
-  roleOption: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: COLORS.background,
-    borderRadius: 12,
-    paddingVertical: 12,
-    paddingHorizontal: 10,
-    borderWidth: 2,
-    borderColor: COLORS.border,
-    gap: 8,
-  },
-  roleOptionActive: {
-    borderColor: COLORS.primary,
-    backgroundColor: COLORS.primary + '08',
-  },
-  roleIconContainer: {
-    width: 40,
-    height: 40,
-    borderRadius: 10,
-    backgroundColor: COLORS.primary + '15',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  roleIconActive: {
-    backgroundColor: COLORS.primary,
-  },
-  roleTextContainer: {
-    flex: 1,
-  },
-  roleOptionText: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: COLORS.text,
-  },
-  roleOptionTextActive: {
-    color: COLORS.primary,
-  },
-  roleOptionSubtext: {
-    fontSize: 12,
-    color: COLORS.textMuted,
-    marginTop: 2,
   },
   fieldContainer: {
     marginBottom: 18,

@@ -202,7 +202,7 @@ export default function AboutScreen() {
             </View>
             <Text style={styles.ctaTitle}>Join the PakPlay Community</Text>
             <Text style={styles.ctaDescription}>
-              Whether you're a player looking for your next game or a venue owner wanting to grow your business, we're here to help.
+              Looking for your next game? Create a free player account and book sports venues across Pakistan.
             </Text>
             <View style={styles.ctaButtons}>
               <TouchableOpacity
@@ -216,8 +216,8 @@ export default function AboutScreen() {
                 style={styles.ctaButtonPrimary}
                 onPress={() => navigation.navigate('SignUp' as never)}
               >
-                <Ionicons name="add-circle" size={18} color={COLORS.text} />
-                <Text style={styles.ctaButtonPrimaryText}>List Your Venue</Text>
+                <Ionicons name="person-add" size={18} color={COLORS.text} />
+                <Text style={styles.ctaButtonPrimaryText}>Create Account</Text>
               </TouchableOpacity>
             </View>
           </View>

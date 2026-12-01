@@ -28,13 +28,6 @@ export default function OwnerMoreScreen() {
       color: '#10B981',
     },
     {
-      icon: 'pricetag',
-      title: 'Pricing',
-      subtitle: 'View pricing plans',
-      screen: 'Pricing',
-      color: '#F59E0B',
-    },
-    {
       icon: 'information-circle',
       title: 'About Us',
       subtitle: 'Learn about PakPlay',

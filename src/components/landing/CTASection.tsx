@@ -43,7 +43,7 @@ export default function CTASection() {
             style={styles.secondaryButton}
             onPress={() => navigation.navigate('SignUp')}
           >
-            <Text style={styles.secondaryButtonText}>List Your Venue</Text>
+            <Text style={styles.secondaryButtonText}>Create Account</Text>
           </TouchableOpacity>
         </View>
 

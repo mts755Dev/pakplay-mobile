@@ -28,13 +28,6 @@ export default function MoreScreen() {
       color: '#10B981'
     },
     { 
-      icon: 'pricetag', 
-      title: 'Pricing', 
-      subtitle: 'View our pricing plans',
-      screen: 'Pricing',
-      color: '#8B5CF6'
-    },
-    { 
       icon: 'information-circle', 
       title: 'About Us', 
       subtitle: 'Learn about PakPlay',

@@ -140,7 +140,7 @@ export default function HomeScreen() {
             {/* CTA Button */}
             <TouchableOpacity 
               style={styles.ctaButton}
-              onPress={() => navigation.navigate('Venues')}
+              onPress={() => navigation.navigate('Venues', { sport: 'all' })}
               activeOpacity={0.9}
             >
               <Text style={styles.ctaButtonText}>Explore Venues</Text>
@@ -151,7 +151,7 @@ export default function HomeScreen() {
           {/* Stats Row */}
           {stats && (
             <View style={styles.statsContainer}>
-              <View style={[styles.statCard, styles.statCardFirst]}>
+              <View style={styles.statCard}>
                 <Text style={styles.statValueOrange}>{stats.totalVenues}+</Text>
                 <Text style={styles.statLabel}>VENUES</Text>
               </View>
@@ -178,7 +178,7 @@ export default function HomeScreen() {
             </View>
             <TouchableOpacity 
               style={styles.seeAllButton}
-              onPress={() => navigation.navigate('Venues')}
+              onPress={() => navigation.navigate('Venues', { sport: 'all' })}
             >
               <Text style={styles.seeAllText}>See All</Text>
               <Ionicons name="chevron-forward" size={14} color={COLORS.primary} />
@@ -222,7 +222,7 @@ export default function HomeScreen() {
             </View>
             <TouchableOpacity 
               style={styles.seeAllButton}
-              onPress={() => navigation.navigate('Venues')}
+              onPress={() => navigation.navigate('Venues', { sport: 'all' })}
             >
               <Text style={styles.seeAllText}>See All</Text>
               <Ionicons name="chevron-forward" size={14} color={COLORS.primary} />
@@ -357,9 +357,9 @@ export default function HomeScreen() {
                     
                     <View style={styles.discountBadge}>
                       <Text style={styles.discountText}>{offer.discount_percentage}%</Text>
-                      <Text style={styles.discountLabel}>OFF</Text>
-                    </View>
-                    
+                      <Text style={styles.discountLabel}>OFF</Text>    
+                    </View>    
+              
                     <View style={styles.offerInfoOverlay}>
                       <Text style={styles.offerTitle} numberOfLines={1}>{offer.title}</Text>
                       <Text style={styles.offerVenue} numberOfLines={1}>
@@ -379,7 +379,7 @@ export default function HomeScreen() {
           <View style={styles.quickActionsGrid}>
             <TouchableOpacity 
               style={styles.quickActionCard}
-              onPress={() => navigation.navigate('Venues')}
+              onPress={() => navigation.navigate('Venues', { sport: 'all' })}
               activeOpacity={0.8}
             >
               <View style={[styles.quickActionIconContainer, { backgroundColor: COLORS.primary + '12' }]}>
@@ -403,14 +403,14 @@ export default function HomeScreen() {
 
             <TouchableOpacity 
               style={styles.quickActionCard}
-              onPress={() => navigation.navigate('SignUp')}
+              onPress={() => navigation.navigate('Contact')}
               activeOpacity={0.8}
             >
               <View style={[styles.quickActionIconContainer, { backgroundColor: COLORS.secondary + '12' }]}>
-                <Ionicons name="add-circle" size={26} color={COLORS.secondary} />
+                <Ionicons name="call" size={26} color={COLORS.secondary} />
               </View>
-              <Text style={styles.quickActionTitle}>List Venue</Text>
-              <Text style={styles.quickActionSubtitle}>For owners</Text>
+              <Text style={styles.quickActionTitle}>Contact Us</Text>
+              <Text style={styles.quickActionSubtitle}>Get support</Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -524,10 +524,6 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     paddingVertical: 18,
     alignItems: 'center',
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.12)',
-  },
-  statCardFirst: {
     borderWidth: 1.5,
     borderColor: 'rgba(255, 255, 255, 0.25)',
   },
@@ -842,7 +838,7 @@ const styles = StyleSheet.create({
     fontSize: 20,
     fontWeight: FONT_WEIGHTS.bold,
     color: COLORS.foreground,
-    marginBottom: SPACING.xl,
+    marginBottom: SPACING.md,
   },
   quickActionsGrid: {
     flexDirection: 'row',

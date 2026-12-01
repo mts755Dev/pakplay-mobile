@@ -17,6 +17,7 @@
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "co.pakplay.mobile",
+      "buildNumber": "6",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       }
@@ -56,6 +57,6 @@
         "projectId": "3bfcb59f-757d-4794-9678-39525be4e59e"
       }
     },
-    "owner": "binary-wiz"
+    "owner": "mts1dev"
   }
 }

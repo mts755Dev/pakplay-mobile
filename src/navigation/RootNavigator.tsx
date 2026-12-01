@@ -26,7 +26,6 @@ import ContactScreen from '../screens/static/ContactScreen';
 import TermsScreen from '../screens/static/TermsScreen';
 import PrivacyScreen from '../screens/static/PrivacyScreen';
 import HowItWorksScreen from '../screens/static/HowItWorksScreen';
-import PricingScreen from '../screens/static/PricingScreen';
 import SettingsScreen from '../screens/settings/SettingsScreen';
 
 export type RootStackParamList = {
@@ -35,7 +34,7 @@ export type RootStackParamList = {
   MainTabs: undefined;
   OwnerTabs: undefined;
   VenueDetail: { venueId: string; slug: string };
-  Booking: { venue: any; loyaltyTier?: any; loyaltyBookings?: number; isOwnerBooking?: boolean };
+  Booking: { venue: any; loyaltyTiers?: any; loyaltyBookings?: number; isOwnerBooking?: boolean };
   Profile: undefined;
   AddVenue: undefined;
   EditVenue: { venueId: string };
@@ -45,7 +44,6 @@ export type RootStackParamList = {
   Terms: undefined;
   Privacy: undefined;
   HowItWorks: undefined;
-  Pricing: undefined;
   Settings: undefined;
 };
 
@@ -152,11 +150,6 @@ export default function RootNavigator() {
             options={{ headerShown: false }}
           />
           <Stack.Screen 
-            name="Pricing" 
-            component={PricingScreen} 
-            options={{ headerShown: false }}
-          />
-          <Stack.Screen 
             name="Settings" 
             component={SettingsScreen} 
             options={{ headerShown: false }}
@@ -225,11 +218,6 @@ export default function RootNavigator() {
           <Stack.Screen 
             name="HowItWorks" 
             component={HowItWorksScreen} 
-            options={{ headerShown: false }}
-          />
-          <Stack.Screen 
-            name="Pricing" 
-            component={PricingScreen} 
             options={{ headerShown: false }}
           />
           <Stack.Screen 
